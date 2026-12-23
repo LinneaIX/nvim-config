@@ -50,24 +50,52 @@ nvim
 
 ## Compiler
 
-I use GCC for compiling C++ solutions.
+I use GCC with C++23 for compiling and testing competitive programming solutions.
 
-Add this helper to `~/.bashrc`:
+Add these helper functions to `~/.bashrc`:
 
 ```bash
-cs() {
-    local out="${1%.cpp}.out"
-    g++ -std=c++23 -O2 -Wall -Wextra -Wshadow \
-        -fsanitize=address,undefined "$1" -o "$out"
+build() {
+  local base="${1%.cpp}"
+  g++ -std=c++23 -O2 -Wall -Wextra -Wshadow -fsanitize=address,undefined "${base}.cpp" -o "${base}.out"
+}
+
+run() {
+  local base="${1%.cpp}"
+  g++ -std=c++23 -O2 -Wall -Wextra -Wshadow -fsanitize=address,undefined "${base}.cpp" -o "${base}.out" && ./"${base}.out"
 }
 ```
 
-Usage:
+Reload the configuration:
 
 ```bash
-cs main.cpp
-./main.out
+source ~/.bashrc
 ```
+
+**Usage:**
+
+Both commands accept filenames with or without the `.cpp` extension.
+
+```bash
+# Compile only
+build main
+build main.cpp
+
+# Compile and execute immediately
+run main
+run main.cpp
+```
+
+Both `build main` and `build main.cpp` compile `main.cpp` into `main.out`.
+
+Similarly, `run main` and `run main.cpp` compile and execute the program immediately, provided compilation succeeds.
+
+**Compiler flags:**
+
+- `-std=c++23` — Enable C++23.
+- `-O2` — Optimization level 2.
+- `-Wall -Wextra -Wshadow` — Enable additional compiler warnings.
+- `-fsanitize=address,undefined` — Enable AddressSanitizer and UndefinedBehaviorSanitizer for debugging.
 
 ## Structure
 
